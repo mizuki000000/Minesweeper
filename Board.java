@@ -1,18 +1,23 @@
-import java.util.Scanner;
 import java.util.Random;
+
+import javax.swing.text.View;
 public class Board{
     Settings settings = new Settings();
+    Game game = new Game();
+    View view = new View();
     //基礎設定
     public final int width=settings.getWidth();
     public final int height=settings.getHeight();
     public final int Boms=settings.getBoms();
-    int Px=0,Py=0;
-    boolean open,flag;
+
+    public int Px=0,Py=0;
+    public boolean open=false,flag=false;
      //ボード
     int [][] bombBoard =new int[width][height];
     int [][] flagBoard =new int[width][height];
     int [][] revealedBoard=new int[width][height];
     public int [][] setting() {
+        System.out.println("setting");
         int x,y;
         Random random = new Random();
         for(int i=0;i<Boms;i++){
@@ -29,45 +34,21 @@ public class Board{
     }
     public void open() {
         System.out.println("open");
-    } 
-    public void view() {
-        System.out.println("view");
-    } 
-    //test用
-    public void terminal_scan() {
-        Scanner in = new Scanner(System.in);
-        System.out.print("入力してください");
-        String sc = in.next();
-        switch(sc){
-            case "d": Px++;break;
-            case "a": Px--;break;
-            case "w": Py++;break;
-            case "s": Py--;break;
-            case "e": open=true;break;
-            case "q": flag=true;break;
-        }
-        in.close();
-    }
-    public void terminal_revealed_view() {
-        for(int i=0;i<height;i++){
-            for(int j=0;j<width;j++){
-                if(Px==j && Py==i){
-                    System.out.print("[");
-                }else{
-                    System.out.print(" ");
-                }
-                System.out.print(bombBoard[j][i]);
-                if(Px==j && Py==i){
-                    System.out.print("]");
-                }else{
-                    System.out.print(" ");
-                }
+        while(open==false){
+            scan(); 
+            if(revealedBoard[Py][Px]==0){
+                revealedBoard[Py][Px]=1;
             }
-            System.out.println();
+            view.view(bombBoard,Px,Py); 
         }
-       
-    }
-     public void terminal_view() {
-         System.out.println("terminal_view");
-    }
+    } 
+    public int getbombBoard(int i,int j) {
+        return bombBoard[j][i];
+    } 
+    public int getflagBoard(int i,int j) {
+        return flagBoard[j][i];
+    } 
+    public int revealedBoard(int i,int j) {
+        return revealedBoard[j][i];
+    } 
 }
