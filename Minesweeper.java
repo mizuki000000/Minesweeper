@@ -1,10 +1,12 @@
 public class Minesweeper{
-    public final boolean test=true;
+   
     public void main(String[] args){
         Test test = new Test();
         Game game = new Game();
         Settings settings = new Settings();
-        if(test==true){
+
+        final boolean testrun=true;
+        if(testrun==true){
             settings.isTerminal(true);
             settings.isCover(false);
             test.start();
@@ -21,5 +23,3 @@ test
 game
 board,view
 */
-    }
-}

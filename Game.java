@@ -1,4 +1,3 @@
-//構成変更する
 
 public class Game{  
     public Settings settings = new Settings();
