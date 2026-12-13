@@ -1,35 +1,43 @@
 //構成変更する
+
 public class Game{  
     public Settings settings = new Settings();
-    public Board board = new Board();
-    public View view = new View();
-
+    //基礎設定
+    public final int width=settings.getWidth();
+    public final int height=settings.getHeight();
+    public final int Boms=settings.getBoms();
 
     public int hidden_Boms=0;
     public boolean finish=false;
-    public boolean open=true;
-    public boolean flag=true;
-  
-    public final int Boms=settings.getBoms();
-    public void start(String[] args){
+
+    public Board board = new Board(width,height,Boms);
+    public View view = new View();
+    
+
+    public void start(){
         board.setting();
         while(finish==false){
-            finish=true;
             view.view(board.bombBoard,board.Px,board.Py);
-            board.open();
-            finish=game.isFinish();
+            while(board.open==false){
+                board.scan(); 
+                board.open();
+            }
+            countBombs();
+            finish=isFinish();
             System.out.println("roop");
     
         }
     }
-    public void countBombs() {
+
+    public  void countBombs() {
         hidden_Boms++;
     }
-   public boolean isFinish() {
+    public boolean isFinish() {
         if(hidden_Boms==Boms){
             System.out.println("owari");
             finish=true;
         }
         return finish;
     }
+
 }
