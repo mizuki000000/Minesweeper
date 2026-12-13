@@ -7,12 +7,15 @@ public class Test{
     public final boolean cover =game.settings.isTestCover();
     public void start(){
         game.board.setting();
+        game.board.bombSearch();
         while(game.finish==false){
             game.finish=true;
+            game.board.bombSearch();
             view();
             while(game.board.open==false){
                 terminal_scan(); 
                 game.board.open();
+                game.board.bombSearch();
                 view();
             }
             game.countBombs();
@@ -39,7 +42,7 @@ public class Test{
             case "w": if(game.board.Py>0){--game.board.Py;}break;
             case "s": if(game.board.Py<height){++game.board.Py;}break;
             case "e": game.board.open=true;break;
-            case "q": game.board.flag=true;break;
+            case "q": if(game.board.flag==false){game.board.flag=true;}else{game.board.flag=false;}break;
             case "end":break;
             default:  break;
         }

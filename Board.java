@@ -1,6 +1,5 @@
 import java.util.Random;
 
-import javax.swing.text.View;
 public class Board{
     int Px=0,Py=0,width,height,Boms;
     boolean open,flag;
@@ -22,7 +21,7 @@ public class Board{
         this.height=height;
         this.Boms=Boms;
     }
-    public int [][] setting() {
+    public void setting() {
         System.out.println("setting");
         int x,y;
         Random random = new Random();
@@ -30,27 +29,68 @@ public class Board{
            do{
                 x=random.nextInt(width);
                 y=random.nextInt(height);
-           }while(this.bombBoard[y][x]==1);
-            this.bombBoard[y][x]=1;
+           }while(this.bombBoard[y][x]==9);
+            this.bombBoard[y][x]=9;
         }
-        return this.bombBoard;
+    }
+    private void searchclean(){
+          
+        for(int j=0;j<height;j++){
+            for(int i=0;i<width;i++){
+                if(bombBoard[j][i]<9){
+                    bombBoard[j][i]=0;
+                }
+                
+            }
+        }
+    }
+    public void bombSearch(){
+        searchclean();
+        System.out.println("search");
+        for(int j=0;j<height;j++){
+            for(int i=0;i<width;i++){
+                if(bombBoard[j][i]==9){
+                    for(int x=-1;x<=1;x++){
+                        if(0<=i+x && i+x<=width && bombBoard[j][i+x]<9){
+                            bombBoard[j][i+x]++;
+                        }
+                    }
+                    for(int y=-1;y<=1;y++){
+                        if(0<=j+y && j+y<=height && bombBoard[j+y][i]<9){
+                            bombBoard[j+y][i]++;
+                        }
+                    }   
+                }
+            }
+        }
     }
     public void scan() {
         System.out.println("scan");
     }
     public void open() {
         System.out.println("open");
-        if(this.revealedBoard[Py][Px]==0){
-            this.revealedBoard[Py][Px]=1;
+        if(revealedBoard[Py][Px]==0 &&flagBoard[Py][Px]==0){
+            revealedBoard[Py][Px]=1;
         }
     } 
+    public void flag(){
+        if(flag==false){
+            return;
+        }
+        System.out.println("flag");
+        if(flagBoard[Py][Px]==0){
+            flagBoard[Py][Px]=1;
+        }else{
+            flagBoard[Py][Px]=0;
+        }
+    }
     public int getbombBoard(int i,int j) {
-        return this.bombBoard[j][i];
+        return bombBoard[j][i];
     } 
     public int getflagBoard(int i,int j) {
-        return this.flagBoard[j][i];
+        return flagBoard[j][i];
     } 
     public int revealedBoard(int i,int j) {
-        return this.revealedBoard[j][i];
+        return revealedBoard[j][i];
     } 
 }

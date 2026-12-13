@@ -20,6 +20,7 @@ public class Game{
             while(board.open==false){
                 board.scan(); 
                 board.open();
+                board.flag();
             }
             countBombs();
             finish=isFinish();
